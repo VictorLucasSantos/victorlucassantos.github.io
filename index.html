@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Victor Lucas Santos · Backend Python</title>
+  <meta name="description" content="Portfólio de Victor Lucas Santos: desenvolvedor com experiência em Delphi e SQL Server, migrando para backend Python. Projetos com FastAPI, algoritmos de rota e RAG.">
+  <meta property="og:title" content="Victor Lucas Santos · Backend Python">
+  <meta property="og:description" content="Do Delphi e SQL Server para o backend Python. Destaque: Rota de Gôndola, mapa de supermercado com rota otimizada.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1412" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Aplica o tema salvo antes de pintar a página, para não piscar.
+    try {
+      const t = localStorage.getItem('tema');
+      if (t === 'claro' || t === 'escuro') document.documentElement.dataset.theme = t === 'claro' ? 'light' : 'dark';
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="layout">
+    <!-- Painel lateral: no desktop fica fixo, no celular vira o topo da página -->
+    <aside class="painel" aria-label="Mapa do portfólio">
+      <div class="painel-topo">
+        <a class="marca" href="#sobre" aria-label="Victor Lucas Santos, início">
+          <span class="monograma" aria-hidden="true">VL</span>
+          <span>
+            <strong>Victor Lucas Santos</strong>
+            <small>Backend Python · Jaru–RO</small>
+          </span>
+        </a>
+        <button class="tema" type="button" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+          <svg class="ico-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+          <svg class="ico-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+        </button>
+      </div>
+
+      <figure class="mapa-wrap">
+        <svg id="mapa" class="mapa" role="img" aria-labelledby="mapa-titulo mapa-desc"></svg>
+        <figcaption>
+          <span id="mapa-titulo" class="sr-only">Planta de loja com as seções do portfólio</span>
+          <span id="mapa-desc" class="leitura" aria-live="polite">Você está na entrada. Escolha uma gôndola.</span>
+        </figcaption>
+      </figure>
+
+      <nav class="indice" aria-label="Seções">
+        <ol>
+          <li><a href="#sobre" data-secao="sobre"><code>G1</code> Sobre</a></li>
+          <li><a href="#stack" data-secao="stack"><code>G2</code> Stack</a></li>
+          <li><a href="#projetos" data-secao="projetos"><code>G3</code> Projetos</a></li>
+          <li><a href="#trajetoria" data-secao="trajetoria"><code>G4</code> Trajetória</a></li>
+          <li><a href="#contato" data-secao="contato"><code>CX</code> Contato</a></li>
+        </ol>
+      </nav>
+
+      <div class="painel-rodape">
+        <button class="botao-rota" type="button" id="rota-completa">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c3-6 6 0 9-6s4-6 5-8"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/></svg>
+          Rota completa
+        </button>
+        <div class="redes">
+          <a href="https://github.com/VictorLucasSantos" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/victor-lucas-santos-9b3252241/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <main id="conteudo" class="conteudo">
+
+      <!-- G1 · Sobre -->
+      <section id="sobre" class="secao" data-endereco="G1-B-2">
+        <p class="etiqueta"><code>G1-B-2</code> Sobre</p>
+        <h1>Do Delphi e SQL Server para o <em>backend Python</em>.</h1>
+        <p class="lead">
+          Sou Victor Lucas Santos, de Jaru–RO, formado em Análise e Desenvolvimento de Sistemas e analista
+          desenvolvedor pleno na Irmãos Gonçalves desde 2022. Tenho experiência com Delphi e SQL Server e hoje
+          construo APIs, algoritmos e testes em Python.
+        </p>
+        <p>
+          Do Delphi e do SQL Server eu trago a regra de negócio e o banco relacional. No Python estou construindo o resto
+          do caminho: FastAPI, Pydantic, testes com pytest, versionamento e deploy. Este site mesmo é uma planta de loja; clique numa gôndola ou role a página e a rota
+          é calculada pelo mesmo algoritmo do meu projeto principal.
+        </p>
+        <div class="acoes">
+          <a class="botao primario" href="#projetos">Ver projetos</a>
+          <a class="botao" href="https://www.linkedin.com/in/victor-lucas-santos-9b3252241/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </section>
+
+      <!-- G2 · Stack -->
+      <section id="stack" class="secao" data-endereco="G2-B-3">
+        <p class="etiqueta"><code>G2-B-3</code> Stack</p>
+        <h2>Ferramentas, por corredor</h2>
+        <div class="corredores">
+          <div class="corredor">
+            <h3><span class="cor" style="--c: var(--cat-merc)"></span>Base</h3>
+            <ul class="chips"><li>Delphi</li><li>SQL Server</li><li>SQL</li></ul>
+          </div>
+          <div class="corredor">
+            <h3><span class="cor" style="--c: var(--cat-hort)"></span>Backend Python</h3>
+            <ul class="chips"><li>Python</li><li>FastAPI</li><li>Pydantic</li><li>pytest</li><li>Django REST Framework</li><li>uv</li></ul>
+          </div>
+          <div class="corredor">
+            <h3><span class="cor" style="--c: var(--cat-refr)"></span>Dados e IA</h3>
+            <ul class="chips"><li>RAG</li><li>Chroma</li><li>Qdrant</li><li>Ollama</li><li>Claude API</li><li>SQLite</li></ul>
+          </div>
+          <div class="corredor">
+            <h3><span class="cor" style="--c: var(--cat-pad)"></span>Web</h3>
+            <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>Bun</li></ul>
+          </div>
+          <div class="corredor">
+            <h3><span class="cor" style="--c: var(--cat-limp)"></span>Entrega</h3>
+            <ul class="chips"><li>Git e GitHub</li><li>GitHub Actions</li><li>GitHub Pages</li><li>Docker</li></ul>
+          </div>
+          <div class="corredor estudando">
+            <h3><span class="cor" style="--c: var(--cat-cong)"></span>Próxima reposição</h3>
+            <ul class="chips"><li>PostgreSQL</li><li>SQLAlchemy 2</li><li>Alembic</li><li>Redis</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- G3 · Projetos -->
+      <section id="projetos" class="secao" data-endereco="G3-B-1">
+        <p class="etiqueta"><code>G3-B-1</code> Projetos</p>
+        <h2>O que eu construí</h2>
+
+        <article class="destaque">
+          <div class="destaque-cabeca">
+            <p class="sobretitulo">Projeto principal · Fase 1 em andamento</p>
+            <h3>Rota de Gôndola</h3>
+            <p>
+              Mapa digital de supermercado em que cada produto tem endereço físico (gôndola, face, módulo e andar,
+              como <code>G3-A-1-P3</code>). O cliente busca um produto e segue o caminho até a prateleira; o separador
+              do e-commerce recebe a lista de coleta já na ordem mais curta.
+            </p>
+          </div>
+
+          <dl class="numeros">
+            <div><dt>Grade</dt><dd>1 m · 8 direções</dd></div>
+            <div><dt>Ordem exata</dt><dd>Held-Karp até 11 paradas</dd></div>
+            <div><dt>Testes</dt><dd>54 com pytest</dd></div>
+          </dl>
+
+          <h4>Decisões de engenharia</h4>
+          <ul class="decisoes">
+            <li><strong>Caminho:</strong> Dijkstra em grade de 1 m; diagonal custa √2 e nunca corta a quina de um móvel.</li>
+            <li><strong>Lista de coleta:</strong> Held-Karp com precedência por grupo (pesados primeiro, congelados por último),
+              escolhendo onde cada grupo termina já pensando no próximo. Acima de 11 paradas, vizinho mais próximo + 2-opt.</li>
+            <li><strong>Régua de qualidade:</strong> a rota nunca pode perder da S-shape. Resolver os grupos isolados perdia
+              no pedido de exemplo (134,0 m contra 133,2 m); resolver todos juntos corrigiu isso.</li>
+            <li><strong>Protótipo como oráculo:</strong> o protótipo em JavaScript roda no Node e gera as saídas de referência;
+              o backend Python tem de dar resultado idêntico.</li>
+            <li><strong>API:</strong> FastAPI com <code>GET /map</code>, <code>POST /route</code> e <code>POST /route/pick</code>,
+              lendo a planta em JSON. Próximo passo: PostgreSQL com SQLAlchemy 2 e Alembic.</li>
+          </ul>
+
+          <ul class="chips pequeno"><li>Python 3.12</li><li>FastAPI</li><li>Pydantic v2</li><li>pytest</li><li>uv</li><li>JavaScript</li></ul>
+
+          <div class="acoes">
+            <a class="botao primario" href="https://github.com/VictorLucasSantos/rota-de-gondola" target="_blank" rel="noopener">Ver código</a>
+            <button class="botao" type="button" data-demo>Ver uma rota no mapa</button>
+          </div>
+        </article>
+
+        <div class="cards">
+          <article class="card">
+            <p class="sobretitulo">No ar</p>
+            <h3>Plantão Jaru</h3>
+            <p>Mostra qual farmácia está de plantão agora em Jaru–RO, a partir da escala oficial da Prefeitura.
+              Site estático sem etapa de build, publicado no GitHub Pages por GitHub Actions; trata o fuso de Rondônia
+              e o plantão que atravessa a noite (22h às 7h).</p>
+            <ul class="chips pequeno"><li>JavaScript</li><li>CSS</li><li>GitHub Actions</li></ul>
+            <div class="links">
+              <a href="https://victorlucassantos.github.io/plantao-jaru/" target="_blank" rel="noopener">Abrir site ↗</a>
+              <a href="https://github.com/VictorLucasSantos/plantao-jaru" target="_blank" rel="noopener">Código ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <p class="sobretitulo">IA aplicada</p>
+            <h3>RAG da wiki de engenharia</h3>
+            <p>Busca híbrida (vetorial com bge-m3 + BM25, unidas por RRF) sobre Chroma ou Qdrant, com respostas citando a fonte
+              via modelo local no Ollama ou Claude pela API. Tem interface web, avaliação de recuperação e testes, e está
+              virando um servidor MCP para o time consultar a wiki pelo Claude.</p>
+            <ul class="chips pequeno"><li>Python</li><li>Chroma / Qdrant</li><li>Ollama</li><li>MCP</li></ul>
+            <div class="links">
+              <a href="https://github.com/VictorLucasSantos/Interface-RAG" target="_blank" rel="noopener">Interface-RAG ↗</a>
+              <a href="https://github.com/VictorLucasSantos/rag-wiki-mcp" target="_blank" rel="noopener">rag-wiki-mcp ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <p class="sobretitulo">Do pedido ao Pix</p>
+            <h3>Cantinho do Lanche</h3>
+            <p>Pedido online com pagamento Pix (QR code gerado na hora) e painel do lojista para estoque e status do pedido.
+              Feito primeiro em FastAPI e reescrito em Bun + TypeScript + SQLite sem framework, com as mesmas rotas e o mesmo
+              schema de banco.</p>
+            <ul class="chips pequeno"><li>TypeScript</li><li>Bun</li><li>SQLite</li><li>FastAPI</li></ul>
+            <div class="links">
+              <a href="https://github.com/VictorLucasSantos/cantinho-do-lanche-bun" target="_blank" rel="noopener">Código ↗</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- G4 · Trajetória -->
+      <section id="trajetoria" class="secao" data-endereco="G4-B-2">
+        <p class="etiqueta"><code>G4-B-2</code> Trajetória</p>
+        <h2>Experiência e formação</h2>
+
+        <ol class="linha">
+          <li>
+            <p class="quando">jun/2022 – atual</p>
+            <h3>Analista Desenvolvedor de Sistemas Pleno · Irmãos Gonçalves</h3>
+            <p>Desenvolvimento e manutenção de sistemas com Delphi e SQL Server.</p>
+            <ul class="chips pequeno"><li>Delphi</li><li>SQL Server</li></ul>
+          </li>
+          <li>
+            <p class="quando">Graduação</p>
+            <h3>Análise e Desenvolvimento de Sistemas · Cruzeiro do Sul EAD</h3>
+            <p>Tecnólogo, curso concluído.</p>
+          </li>
+          <li>
+            <p class="quando">Cursos</p>
+            <h3>Formação complementar</h3>
+            <ul class="lista-cursos">
+              <li><strong>EBAC</strong>: Desenvolvedor Full Stack Python (front-end, Django, Django REST Framework)</li>
+              <li><strong>Udemy</strong>: Curso de Python 3, de Luiz Otávio Miranda</li>
+              <li><strong>AlgoMania</strong>: algoritmos e estruturas de dados, de Thiago Brito</li>
+              <li><strong>Banco de dados</strong>: SQL e NoSQL, do básico ao avançado</li>
+              <li><strong>DIO</strong>: desafios de projeto em Python e JavaScript</li>
+            </ul>
+          </li>
+        </ol>
+      </section>
+
+      <!-- CX · Contato -->
+      <section id="contato" class="secao contato" data-endereco="CX-1">
+        <p class="etiqueta"><code>CX-1</code> Contato</p>
+        <h2>Fim da rota. Vamos conversar?</h2>
+        <p class="lead">Quer falar sobre backend Python, uma vaga ou um projeto? O LinkedIn é o caminho mais rápido.</p>
+        <div class="acoes">
+          <a class="botao primario" href="https://www.linkedin.com/in/victor-lucas-santos-9b3252241/" target="_blank" rel="noopener">Falar no LinkedIn</a>
+          <a class="botao" href="https://github.com/VictorLucasSantos" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </section>
+
+      <footer class="rodape">
+        <p>Feito em HTML, CSS e JavaScript, sem framework. A rota do mapa usa Dijkstra em grade de 8 direções, como no Rota de Gôndola.</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
