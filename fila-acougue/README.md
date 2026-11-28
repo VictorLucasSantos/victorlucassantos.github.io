@@ -1,22 +1,10 @@
 # Fila do Açougue: como colocar no ar e usar
 
-## 1. Colocar no ar (grátis, uma vez só)
+## 1. Onde está no ar
 
-O sistema é um arquivo só: `index.html`. Ele precisa ficar num endereço da internet para o QR code funcionar.
-
-**Opção mais fácil: Netlify Drop**
-1. Crie uma conta grátis em https://app.netlify.com (pode entrar com o GitHub).
-2. Abra https://app.netlify.com/drop
-3. Arraste a pasta `fila-acougue` (com o `index.html` dentro) para a página.
-4. Em segundos sai um endereço tipo `https://nome-qualquer.netlify.app`. Em "Site configuration" dá para trocar o nome, por exemplo `fila-acougue-loja.netlify.app`.
-
-**Alternativa: GitHub Pages** (crie um repositório, envie o `index.html` e ative Pages em Settings > Pages).
-
-O banco de dados já está pronto no seu Supabase (projeto mapa-mega-moda, tabelas `fila_`).
+Publicado pelo GitHub Pages em https://victorlucassantos.github.io/fila-acougue/ . O banco de dados fica no Supabase (projeto mapa-mega-moda, tabelas `fila_`); o script está em `banco.sql`.
 
 ## 2. As quatro telas
-
-Endereço publicado: `https://victorlucassantos.github.io/fila-acougue/`
 
 | Tela | Endereço | Onde fica |
 | --- | --- | --- |
