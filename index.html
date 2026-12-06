@@ -111,11 +111,11 @@
           </div>
           <div class="corredor">
             <h3><span class="cor" style="--c: var(--cat-refr)"></span>Dados e IA</h3>
-            <ul class="chips"><li>RAG</li><li>Chroma</li><li>Qdrant</li><li>Ollama</li><li>Claude API</li><li>SQLite</li></ul>
+            <ul class="chips"><li>RAG</li><li>Chroma</li><li>Qdrant</li><li>Ollama</li><li>Claude API</li><li>PostgreSQL / Supabase</li><li>SQLite</li></ul>
           </div>
           <div class="corredor">
             <h3><span class="cor" style="--c: var(--cat-pad)"></span>Web</h3>
-            <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>Bun</li></ul>
+            <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>Bun</li><li>PWA</li></ul>
           </div>
           <div class="corredor">
             <h3><span class="cor" style="--c: var(--cat-limp)"></span>Entrega</h3>
@@ -123,7 +123,7 @@
           </div>
           <div class="corredor estudando">
             <h3><span class="cor" style="--c: var(--cat-cong)"></span>Próxima reposição</h3>
-            <ul class="chips"><li>PostgreSQL</li><li>SQLAlchemy 2</li><li>Alembic</li><li>Redis</li></ul>
+            <ul class="chips"><li>SQLAlchemy 2</li><li>Alembic</li><li>Redis</li></ul>
           </div>
         </div>
       </section>
@@ -173,6 +173,33 @@
 
         <div class="cards">
           <article class="card">
+            <p class="sobretitulo">No ar · rota em shopping</p>
+            <h3>Mapa Mega Moda</h3>
+            <p>App de mapa das 684 lojas do Mega Moda, na Região da 44 em Goiânia: busca tolerante a erro de digitação,
+              rota até a loja ou por uma lista de lojas, posição por QR Code e GPS, modo câmera com seta guiada pela bússola
+              e mapa em 3D. Funciona offline como PWA; o painel de lojistas usa Supabase com regras de acesso (RLS) e funções
+              em SQL, e scripts Python regeneram os dados a partir do site oficial.</p>
+            <ul class="chips pequeno"><li>JavaScript</li><li>PWA</li><li>Supabase</li><li>Python</li></ul>
+            <div class="links">
+              <a href="https://victorlucassantos.github.io/mapa-mega-moda/" target="_blank" rel="noopener">Abrir app ↗</a>
+              <a href="https://github.com/VictorLucasSantos/mapa-mega-moda" target="_blank" rel="noopener">Código ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <p class="sobretitulo">No ar · Irmãos Gonçalves</p>
+            <h3>Fila do Açougue</h3>
+            <p>Senha digital para o açougue: o cliente pega a senha pelo QR Code e acompanha no celular, o atendente chama
+              (preferencial primeiro, com regra para quem não aparece), o telão anuncia com voz e o gestor ajusta as regras,
+              cadastra ofertas, imprime o cartaz e baixa as métricas em CSV. Dados no Supabase.</p>
+            <ul class="chips pequeno"><li>JavaScript</li><li>Supabase</li><li>PostgreSQL</li></ul>
+            <div class="links">
+              <a href="https://victorlucassantos.github.io/fila-acougue/" target="_blank" rel="noopener">Abrir app ↗</a>
+              <a href="https://github.com/VictorLucasSantos/victorlucassantos.github.io/tree/main/fila-acougue" target="_blank" rel="noopener">Código ↗</a>
+            </div>
+          </article>
+
+          <article class="card">
             <p class="sobretitulo">No ar</p>
             <h3>Plantão Jaru</h3>
             <p>Mostra qual farmácia está de plantão agora em Jaru–RO, a partir da escala oficial da Prefeitura.
@@ -209,6 +236,18 @@
               <a href="https://github.com/VictorLucasSantos/cantinho-do-lanche-bun" target="_blank" rel="noopener">Código ↗</a>
             </div>
           </article>
+
+          <article class="card">
+            <p class="sobretitulo">No ar · site de cliente</p>
+            <h3>R-CAR Veículos</h3>
+            <p>Site da R-CAR Veículos, de Jaru–RO: showroom, entregas, financiamento e contato pelo WhatsApp.
+              Página estática em HTML e CSS, sem build, publicada no GitHub Pages.</p>
+            <ul class="chips pequeno"><li>HTML</li><li>CSS</li></ul>
+            <div class="links">
+              <a href="https://victorlucassantos.github.io/rcar-veiculos/" target="_blank" rel="noopener">Abrir site ↗</a>
+              <a href="https://github.com/VictorLucasSantos/rcar-veiculos" target="_blank" rel="noopener">Código ↗</a>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -221,8 +260,9 @@
           <li>
             <p class="quando">jun/2022 – atual</p>
             <h3>Analista Desenvolvedor de Sistemas Pleno · Irmãos Gonçalves</h3>
-            <p>Desenvolvimento e manutenção de sistemas com Delphi e SQL Server.</p>
-            <ul class="chips pequeno"><li>Delphi</li><li>SQL Server</li></ul>
+            <p>Desenvolvimento e manutenção de sistemas com Delphi e SQL Server. Também criei a fila de senha digital
+              do açougue, com app web e banco no Supabase.</p>
+            <ul class="chips pequeno"><li>Delphi</li><li>SQL Server</li><li>Supabase</li></ul>
           </li>
           <li>
             <p class="quando">Graduação</p>
